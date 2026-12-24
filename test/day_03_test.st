@@ -7,7 +7,14 @@ TestCase subclass: Day03Test [
         <category: 'Support'>
         self
             assert: (Day03 fromString: aMap) countSquares = expected
-            description: 'Map should contain ', expected printString, ' squares'
+            description: 'Map should contain ', expected printString, ' grid-aligned squares'
+    ]
+
+    assertAllSquares: expected forMap: aMap [
+        <category: 'Support'>
+        self
+            assert: (Day03 fromString: aMap) countAllSquares = expected
+            description: 'Map should contain ', expected printString, ' squares at any rotation'
     ]
 
     testExampleSingleSquareCorners [
@@ -113,5 +120,99 @@ TestCase subclass: Day03Test [
         self
             assert: day countSquares = 270
             description: 'Exercise part 1 should be 270'
+    ]
+
+    testExamplePartTwoAligned [
+        <category: 'Testing'>
+        self assertAllSquares: 1 forMap: '#...#
+.....
+.....
+.....
+#...#'
+    ]
+
+    testExamplePartTwoTilted [
+        <category: 'Testing'>
+        self assertAllSquares: 1 forMap: '.#...
+....#
+.....
+#....
+...#.'
+    ]
+
+    testExamplePartTwoDiamond [
+        <category: 'Testing'>
+        self assertAllSquares: 1 forMap: '..#..
+.....
+#...#
+.....
+..#..'
+    ]
+
+    testExamplePartTwoLargeTilted [
+        <category: 'Testing'>
+        self assertAllSquares: 1 forMap: '....#..
+.......
+#......
+.......
+......#
+.......
+..#....'
+    ]
+
+    testExamplePartTwoSixGrid [
+        <category: 'Testing'>
+        self assertAllSquares: 6 forMap: '#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#'
+    ]
+
+    testExamplePartTwoSixRotated [
+        <category: 'Testing'>
+        self assertAllSquares: 6 forMap: '..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..'
+    ]
+
+    testExamplePartTwoFiveMixed [
+        <category: 'Testing'>
+        self assertAllSquares: 5 forMap: '#.###
+.##.#
+##.##
+.#.#.
+.##.#'
+    ]
+
+    testExamplePartTwoFull [
+        <category: 'Testing'>
+        self assertAllSquares: 196 forMap: '#######
+#######
+#######
+#######
+#######
+#######
+#######'
+    ]
+
+    testEmptyMapAllRotations [
+        <category: 'Testing'>
+        self assertAllSquares: 0 forMap: ''
+    ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        | day |
+        day := Day03 fromString: (AocInput contentsOfFile: 'data/day_03.data').
+        self
+            assert: day countAllSquares = 821
+            description: 'Exercise part 2 should be 821'
     ]
 ]
