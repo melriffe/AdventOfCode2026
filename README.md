@@ -28,7 +28,7 @@ test can refer to any class defined in `lib/`.
 
 ## Days
 
-* [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) ⭐
+* [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) ⭐️⭐️
 * Day 2:
 * Day 3:
 * Day 4:

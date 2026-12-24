@@ -25,18 +25,38 @@ Object subclass: Day01 [
         ^counts
     ]
 
-    mostCommonIds: aCount [
+    idsSortedByFrequency [
         <category: 'Solving'>
         | counts |
         counts := self frequencies.
-        ^(counts keys sorted: [:a :b |
+        ^counts keys sorted: [:a :b |
             (counts at: a) = (counts at: b)
                 ifTrue: [a <= b]
-                ifFalse: [(counts at: a) > (counts at: b)]]) first: aCount
+                ifFalse: [(counts at: a) > (counts at: b)]]
+    ]
+
+    mostCommonIds: aCount [
+        <category: 'Solving'>
+        ^self idsSortedByFrequency first: aCount
+    ]
+
+    leastCommonIds: aCount [
+        <category: 'Solving'>
+        ^self idsSortedByFrequency last: aCount
+    ]
+
+    productOf: idCollection [
+        <category: 'Solving'>
+        ^idCollection inject: 1 into: [:product :id | product * id]
     ]
 
     productOfTopThree [
         <category: 'Solving'>
-        ^(self mostCommonIds: 3) inject: 1 into: [:product :id | product * id]
+        ^self productOf: (self mostCommonIds: 3)
+    ]
+
+    productOfBottomThree [
+        <category: 'Solving'>
+        ^self productOf: (self leastCommonIds: 3)
     ]
 ]
