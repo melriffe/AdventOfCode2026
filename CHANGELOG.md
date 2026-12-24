@@ -5,9 +5,14 @@
 - *(day-01)* Solve part one
 - *(day-01)* Solve part two
 
+### 🚜 Refactor
+
+- *(day-01)* Use Bag for ID frequencies
+
 ### 📚 Documentation
 
 - Generate initial changelog
+- Update changelog
 - Update changelog
 - Update changelog
 
