@@ -1,13 +1,29 @@
-## [unreleased]
+## [Day_03] - 2026-12-24
+
+### 🚀 Features
+
+- *(day-03)* Solve part one
+- *(day-03)* Solve part two with rotated squares
+
+### 🧪 Testing
+
+- *(day-03)* Add exercise test for part one
+## [Day_02] - 2026-12-24
+
+### 🚀 Features
+
+- *(day-02)* Solve part one
+- *(day-02)* Solve part two
+
+### 🧪 Testing
+
+- *(day-02)* Add exercise test for part one
+## [Day_01] - 2026-12-24
 
 ### 🚀 Features
 
 - *(day-01)* Solve part one
 - *(day-01)* Solve part two
-- *(day-02)* Solve part one
-- *(day-02)* Solve part two
-- *(day-03)* Solve part one
-- *(day-03)* Solve part two with rotated squares
 
 ### 🚜 Refactor
 
@@ -16,21 +32,10 @@
 ### 📚 Documentation
 
 - Generate initial changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
-- Update changelog
 
 ### 🧪 Testing
 
 - *(day-01)* Add exercise test and shared input helper
-- *(day-02)* Add exercise test for part one
-- *(day-03)* Add exercise test for part one
 
 ### ⚙️ Miscellaneous Tasks
 
