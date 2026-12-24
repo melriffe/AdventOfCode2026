@@ -41,4 +41,13 @@ TestCase subclass: Day02Test [
             should: [(Day02 fromString: 'x') totalDistance]
             raise: Error
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        | day |
+        day := Day02 fromString: (AocInput contentsOfFile: 'data/day_02.data').
+        self
+            assert: day totalDistance = 3756
+            description: 'Exercise part 1 should be 3756'
+    ]
 ]
