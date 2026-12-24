@@ -44,4 +44,33 @@ Object subclass: Day02 [
             position := target].
         ^distance
     ]
+
+    bestStepFrom: currentIndex among: remaining [
+        <category: 'Solving'>
+        | bestColor bestStep |
+        bestColor := nil.
+        bestStep := 0.
+        self colors doWithIndex: [:color :index |
+            (remaining occurrencesOf: color) > 0 ifTrue: [
+                | step |
+                step := self stepFrom: currentIndex to: index.
+                step > bestStep ifTrue: [
+                    bestStep := step.
+                    bestColor := color]]].
+        ^bestColor -> bestStep
+    ]
+
+    maximumDistance [
+        <category: 'Solving'>
+        | remaining position distance best |
+        remaining := program asBag.
+        position := 1.
+        distance := 0.
+        [remaining isEmpty] whileFalse: [
+            best := self bestStepFrom: position among: remaining.
+            remaining remove: best key.
+            distance := distance + best value.
+            position := self colors indexOf: best key].
+        ^distance
+    ]
 ]
