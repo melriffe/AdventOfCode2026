@@ -6,6 +6,7 @@
 - *(day-01)* Solve part two
 - *(day-02)* Solve part one
 - *(day-02)* Solve part two
+- *(day-03)* Solve part one
 
 ### 🚜 Refactor
 
@@ -14,6 +15,7 @@
 ### 📚 Documentation
 
 - Generate initial changelog
+- Update changelog
 - Update changelog
 - Update changelog
 - Update changelog
