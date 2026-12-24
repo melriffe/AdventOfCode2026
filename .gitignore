@@ -1,0 +1,6 @@
+# Puzzle-specific exercise input files
+data/*
+!data/.gitkeep
+
+# GNU Smalltalk image/snapshot artifacts
+*.im
