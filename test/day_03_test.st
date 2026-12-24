@@ -105,4 +105,13 @@ TestCase subclass: Day03Test [
         <category: 'Testing'>
         self assertSquares: 0 forMap: ''
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        | day |
+        day := Day03 fromString: (AocInput contentsOfFile: 'data/day_03.data').
+        self
+            assert: day countSquares = 270
+            description: 'Exercise part 1 should be 270'
+    ]
 ]
