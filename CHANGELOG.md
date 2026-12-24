@@ -22,11 +22,13 @@
 - Update changelog
 - Update changelog
 - Update changelog
+- Update changelog
 
 ### 🧪 Testing
 
 - *(day-01)* Add exercise test and shared input helper
 - *(day-02)* Add exercise test for part one
+- *(day-03)* Add exercise test for part one
 
 ### ⚙️ Miscellaneous Tasks
 
