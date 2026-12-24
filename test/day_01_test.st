@@ -28,6 +28,11 @@ TestCase subclass: Day01Test [
 76'
     ]
 
+    exerciseData [
+        <category: 'Support'>
+        ^AocInput contentsOfFile: 'data/day_01.data'
+    ]
+
     testExamplePartOne [
         <category: 'Testing'>
         | day |
@@ -35,5 +40,14 @@ TestCase subclass: Day01Test [
         self
             assert: day productOfTopThree = 186276
             description: 'Example part 1 should be 186276'
+    ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        | day |
+        day := Day01 fromString: self exerciseData.
+        self
+            assert: day productOfTopThree = 239018234
+            description: 'Exercise part 1 should be 239018234'
     ]
 ]
