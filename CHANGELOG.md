@@ -7,6 +7,7 @@
 - *(day-02)* Solve part one
 - *(day-02)* Solve part two
 - *(day-03)* Solve part one
+- *(day-03)* Solve part two with rotated squares
 
 ### 🚜 Refactor
 
@@ -15,6 +16,7 @@
 ### 📚 Documentation
 
 - Generate initial changelog
+- Update changelog
 - Update changelog
 - Update changelog
 - Update changelog
