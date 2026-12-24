@@ -19,20 +19,12 @@ Object subclass: Day01 [
 
     frequencies [
         <category: 'Accessing'>
-        | counts |
-        counts := Dictionary new.
-        ids do: [:id | counts at: id put: (counts at: id ifAbsent: [0]) + 1].
-        ^counts
+        ^ids asBag
     ]
 
     idsSortedByFrequency [
         <category: 'Solving'>
-        | counts |
-        counts := self frequencies.
-        ^counts keys sorted: [:a :b |
-            (counts at: a) = (counts at: b)
-                ifTrue: [a <= b]
-                ifFalse: [(counts at: a) > (counts at: b)]]
+        ^(self frequencies sortedByCount) collect: [:each | each value]
     ]
 
     mostCommonIds: aCount [
