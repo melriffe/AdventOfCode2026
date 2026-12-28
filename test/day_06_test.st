@@ -47,4 +47,11 @@ TestCase subclass: Day06Test [
             assert: (Day06 fromString: self exampleData) centerLight = 6
             description: 'Example center light should be 6'
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        self
+            assert: (Day06 fromString: self exerciseData) centerLight = 1625
+            description: 'Exercise part 1 should be 1625'
+    ]
 ]
