@@ -2,6 +2,11 @@
 
 ### 🚀 Features
 
+- *(day-08)* Solve part one
+## [Day_07] - 2026-12-28
+
+### 🚀 Features
+
 - *(day-07)* Solve part one
 - *(day-07)* Solve part two with symbolic linear solver
 
