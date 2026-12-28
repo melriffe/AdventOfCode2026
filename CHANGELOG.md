@@ -3,6 +3,7 @@
 ### 🚀 Features
 
 - *(day-09)* Solve part one by deducing damaged traces
+- *(day-09)* Solve part two with constraint propagation and loop search
 
 ### 🧪 Testing
 
