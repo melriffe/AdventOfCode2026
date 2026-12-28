@@ -3,6 +3,7 @@
 ### 🚀 Features
 
 - *(day-08)* Solve part one
+- *(day-08)* Solve part two with direct character lookup
 
 ### 🧪 Testing
 
