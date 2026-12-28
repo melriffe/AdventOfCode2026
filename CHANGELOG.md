@@ -2,6 +2,11 @@
 
 ### 🚀 Features
 
+- *(day-09)* Solve part one by deducing damaged traces
+## [Day_08] - 2026-12-28
+
+### 🚀 Features
+
 - *(day-08)* Solve part one
 - *(day-08)* Solve part two with direct character lookup
 
