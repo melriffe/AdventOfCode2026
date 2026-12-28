@@ -1,0 +1,81 @@
+"Day 9: Peaceful Parlor - Tests"
+
+TestCase subclass: Day09Test [
+    <category: 'AdventOfCode2026-Tests'>
+
+    exampleData [
+        <category: 'Support'>
+        ^'...#..
+......
+F...F.
+L..7..
+......
+...#..'
+    ]
+
+    exerciseData [
+        <category: 'Support'>
+        ^AocInput contentsOfFile: 'data/day_09.data'
+    ]
+
+    testExample [
+        <category: 'Testing'>
+        | day |
+        day := Day09 fromString: self exampleData.
+        day deduce.
+        self
+            assert: day boardString = 'F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ'
+            description: 'Example board should be deduced as expected'.
+        self
+            assert: day totalPrintTime = 290521
+            description: 'Example print time should be 290521'
+    ]
+
+    testTinyBoard [
+        <category: 'Testing'>
+        | day |
+        day := Day09 fromString: 'F-7
+|#|
+L-J'.
+        day deduce.
+        self
+            assert: day totalPrintTime = 50104
+            description: 'Tiny board print time should be 50104'
+    ]
+
+    testLargeExample [
+        <category: 'Testing'>
+        | day |
+        day := Day09 fromString: '..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........'.
+        day deduce.
+        self
+            assert: day boardString = 'F7F-.....7
+|||F..|L..
+..||FJL-..
+...LJF-..J
+L..7#L..-7
+F..JF-.F7|
+|F7#L..|||
+|||F...JLJ
+||||..---7
+LJLJL----J'
+            description: 'Large example board should be deduced as expected'.
+        self
+            assert: day totalPrintTime = 1853455
+            description: 'Large example print time should be 1853455'
+    ]
+]
