@@ -3,6 +3,10 @@
 ### 🚀 Features
 
 - *(day-07)* Solve part one
+
+### 🧪 Testing
+
+- *(day-07)* Add exercise test for part one
 ## [Day_06] - 2026-12-28
 
 ### 🚀 Features
