@@ -3,6 +3,7 @@
 ### 🚀 Features
 
 - *(day-07)* Solve part one
+- *(day-07)* Solve part two with symbolic linear solver
 
 ### 🧪 Testing
 
