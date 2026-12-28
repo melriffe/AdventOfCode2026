@@ -1,3 +1,8 @@
+## [unreleased]
+
+### 🚀 Features
+
+- *(day-04)* Solve part one
 ## [Day_03] - 2026-12-24
 
 ### 🚀 Features
