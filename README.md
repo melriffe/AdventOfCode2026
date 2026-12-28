@@ -35,7 +35,7 @@ test can refer to any class defined in `lib/`.
 * [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5) ⭐️⭐️
 * [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6) ⭐️⭐️
 * [Day 7: Lava Flows](https://adventofcode.com/2026/day/7) ⭐️⭐️
-* [Day 8: Word Pass](https://adventofcode.com/2026/day/8) ⭐️
+* [Day 8: Word Pass](https://adventofcode.com/2026/day/8) ⭐️⭐️
 * Day 9:
 * Day 10:
 * Day 11:

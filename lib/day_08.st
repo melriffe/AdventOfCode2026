@@ -49,4 +49,43 @@ Object subclass: Day08 [
             passwordStart to: lastIndex do: [:index |
                 stream nextPut: (letters at: index)]]
     ]
+
+    lengthAt: step [
+        <category: 'Solving'>
+        ^seed size + (step * (step + 1) // 2)
+    ]
+
+    stepFor: index [
+        <category: 'Solving'>
+        | estimate |
+        estimate := (((1 + (8 * (index - seed size))) sqrt) truncated - 1) // 2.
+        [(self lengthAt: estimate) < index] whileTrue: [estimate := estimate + 1].
+        [estimate > 0 and: [(self lengthAt: estimate - 1) >= index]]
+            whileTrue: [estimate := estimate - 1].
+        ^estimate
+    ]
+
+    characterAt: index [
+        <category: 'Solving'>
+        | position step |
+        position := index.
+        [position > seed size] whileTrue: [
+            step := self stepFor: position.
+            position := (2 * step) - (position - (self lengthAt: step - 1))].
+        ^seed at: position
+    ]
+
+    passwordAt: start length: aLength [
+        <category: 'Solving'>
+        ^String streamContents: [:stream |
+            start to: start + aLength - 1 do: [:index |
+                stream nextPut: (self characterAt: index)]]
+    ]
+
+    secondPassword [
+        <category: 'Solving'>
+        ^self
+            passwordAt: passwordStart + 100000000000000
+            length: passwordLength
+    ]
 ]

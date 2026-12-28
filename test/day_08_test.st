@@ -37,10 +37,29 @@ Password length: 8'
             description: 'Example password should be dceacbed'
     ]
 
-    testExercisePartOne [
+    testExamplePartTwo [
         <category: 'Testing'>
         self
-            assert: (Day08 fromString: self exerciseData) password = 'nhkbmvwmdwkbmdnh'
-            description: 'Exercise password should be nhkbmvwmdwkbmdnh'
+            assert: (Day08 fromString: self exampleData) secondPassword = 'edebcaac'
+            description: 'Example part 2 password should be edebcaac'
+    ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        | day |
+        day := Day08 fromString: self exerciseData.
+        self
+            assert: day password = 'nhkbmvwmdwkbmdnh'
+            description: 'Exercise password should be nhkbmvwmdwkbmdnh'.
+        self
+            assert: (day passwordAt: 1240 length: 16) = 'nhkbmvwmdwkbmdnh'
+            description: 'Direct character lookup should agree with full extension'
+    ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        self
+            assert: (Day08 fromString: self exerciseData) secondPassword = 'bdmvwnhkkwdnhkbm'
+            description: 'Exercise part 2 password should be bdmvwnhkkwdnhkbm'
     ]
 ]
