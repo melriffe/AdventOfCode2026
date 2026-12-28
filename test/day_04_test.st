@@ -61,4 +61,11 @@ o??v???y
             assert: (Day04 fromString: self exampleData) totalInstructions = 16
             description: 'Example total should be 16'
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        self
+            assert: (Day04 fromString: self exerciseData) totalInstructions = 7934
+            description: 'Exercise part 1 should be 7934'
+    ]
 ]
