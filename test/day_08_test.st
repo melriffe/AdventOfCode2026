@@ -36,4 +36,11 @@ Password length: 8'
             assert: (Day08 fromString: self exampleData) password = 'dceacbed'
             description: 'Example password should be dceacbed'
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        self
+            assert: (Day08 fromString: self exerciseData) password = 'nhkbmvwmdwkbmdnh'
+            description: 'Exercise password should be nhkbmvwmdwkbmdnh'
+    ]
 ]
