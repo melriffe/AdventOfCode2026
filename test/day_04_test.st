@@ -13,6 +13,24 @@ o??v???y
 ???'
     ]
 
+    examplePartTwoData [
+        <category: 'Support'>
+        ^'rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r'
+    ]
+
     exerciseData [
         <category: 'Support'>
         ^AocInput contentsOfFile: 'data/day_04.data'
@@ -67,5 +85,24 @@ o??v???y
         self
             assert: (Day04 fromString: self exerciseData) totalInstructions = 7934
             description: 'Exercise part 1 should be 7934'
+    ]
+
+    testExamplePartTwo [
+        <category: 'Testing'>
+        | day |
+        day := Day04 fromString: self examplePartTwoData.
+        self
+            assert: day combinedBarcode = 'rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r'
+            description: 'Removing newlines should join the document into one barcode'.
+        self
+            assert: day minimumCombinedInstructions = 16
+            description: 'Example part 2 should be 16'
+    ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        self
+            assert: (Day04 fromString: self exerciseData) minimumCombinedInstructions = 1684
+            description: 'Exercise part 2 should be 1684'
     ]
 ]

@@ -42,4 +42,15 @@ Object subclass: Day04 [
         <category: 'Solving'>
         ^barcodes inject: 0 into: [:sum :barcode | sum + (self minimumInstructionsFor: barcode)]
     ]
+
+    combinedBarcode [
+        <category: 'Solving'>
+        ^String streamContents: [:stream |
+            barcodes do: [:barcode | stream nextPutAll: barcode]]
+    ]
+
+    minimumCombinedInstructions [
+        <category: 'Solving'>
+        ^self minimumInstructionsFor: self combinedBarcode
+    ]
 ]
