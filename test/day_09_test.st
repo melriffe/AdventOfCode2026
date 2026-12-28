@@ -78,4 +78,14 @@ LJLJL----J'
             assert: day totalPrintTime = 1853455
             description: 'Large example print time should be 1853455'
     ]
+
+    testExercisePartOne [
+        <category: 'Testing'>
+        | day |
+        day := Day09 fromString: self exerciseData.
+        day deduce.
+        self
+            assert: day totalPrintTime = 8033657479
+            description: 'Exercise print time should be 8033657479'
+    ]
 ]
