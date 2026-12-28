@@ -77,20 +77,42 @@ Object subclass: Day05 [
         reached := Set with: 0.
         frontier := Set with: 0.
         3 timesRepeat: [
-            | next |
-            next := Set new.
-            frontier do: [:value |
-                buttons do: [:action |
-                    | result |
-                    result := action value: value.
-                    (reached includes: result) ifFalse: [next add: result]]].
-            reached addAll: next.
-            frontier := next].
+            frontier := self expand: frontier excluding: reached maximum: nil].
         ^reached
+    ]
+
+    allReachableValues [
+        <category: 'Solving'>
+        | reached frontier |
+        reached := Set with: 0.
+        frontier := Set with: 0.
+        [frontier isEmpty] whileFalse: [
+            frontier := self expand: frontier excluding: reached maximum: 9999].
+        ^reached
+    ]
+
+    expand: frontier excluding: reached maximum: maxValue [
+        <category: 'Solving'>
+        | next |
+        next := Set new.
+        frontier do: [:value |
+            buttons do: [:action |
+                | result |
+                result := action value: value.
+                ((maxValue isNil or: [result <= maxValue])
+                    and: [(reached includes: result) not])
+                    ifTrue: [next add: result]]].
+        reached addAll: next.
+        ^next
     ]
 
     sumOfReachableValues [
         <category: 'Solving'>
         ^self reachableValues inject: 0 into: [:sum :value | sum + value]
+    ]
+
+    sumOfAllReachableValues [
+        <category: 'Solving'>
+        ^self allReachableValues inject: 0 into: [:sum :value | sum + value]
     ]
 ]

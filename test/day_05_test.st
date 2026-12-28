@@ -31,11 +31,42 @@ TestCase subclass: Day05Test [
             description: 'Example sum should be 4268'
     ]
 
+    testExamplePartTwo [
+        <category: 'Testing'>
+        | microwave |
+        microwave := Day05 fromString: self exampleData.
+        self
+            assert: microwave allReachableValues size = 8040
+            description: 'Example part 2 should reach 8040 distinct values'.
+        self
+            assert: microwave sumOfAllReachableValues = 35332647
+            description: 'Example part 2 sum should be 35332647'
+    ]
+
+    testFourDigitLimit [
+        <category: 'Testing'>
+        | reachable |
+        reachable := (Day05 fromString: '[9] [*9]') allReachableValues.
+        self
+            assert: (reachable includes: 6561)
+            description: 'Four-digit values should be reachable'.
+        self
+            assert: (reachable includes: 59049) not
+            description: 'Results with more than four digits should do nothing'
+    ]
+
     testExercisePartOne [
         <category: 'Testing'>
         self
             assert: (Day05 fromString: self exerciseData) sumOfReachableValues = 23055
             description: 'Exercise part 1 should be 23055'
+    ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        self
+            assert: (Day05 fromString: self exerciseData) sumOfAllReachableValues = 38595490
+            description: 'Exercise part 2 should be 38595490'
     ]
 
     testAppendButton [

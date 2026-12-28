@@ -32,7 +32,7 @@ test can refer to any class defined in `lib/`.
 * [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2) ⭐️⭐️
 * [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3) ⭐️⭐️
 * [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4) ⭐️⭐️
-* [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5) ⭐️
+* [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5) ⭐️⭐️
 * Day 6:
 * Day 7:
 * Day 8:
