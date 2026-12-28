@@ -2,6 +2,11 @@
 
 ### 🚀 Features
 
+- *(day-05)* Solve part one
+## [Day_04] - 2026-12-28
+
+### 🚀 Features
+
 - *(day-04)* Solve part one
 - *(day-04)* Solve part two
 
