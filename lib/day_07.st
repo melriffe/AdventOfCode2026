@@ -1,48 +1,153 @@
 "Day 7: Lava Flows"
 
-Object subclass: Day07 [
-    | rules resolved |
+Object subclass: Day07Expression [
+    | constant terms |
 
     <category: 'AdventOfCode2026'>
-    <comment: 'Resolve location instructions to find the coordinates of the SHOVEL.'>
+    <comment: 'An affine expression: constant + sum of coefficient * basis variable.'>
+
+    Day07Expression class >> constant: aNumber [
+        <category: 'Instance Creation'>
+        ^self new setConstant: aNumber
+    ]
+
+    Day07Expression class >> variable: aName [
+        <category: 'Instance Creation'>
+        | expression |
+        expression := self constant: 0.
+        expression addTerm: 1 at: aName.
+        ^expression
+    ]
+
+    setConstant: aNumber [
+        <category: 'Initializing'>
+        constant := aNumber.
+        terms := Dictionary new
+    ]
+
+    constant [
+        <category: 'Accessing'>
+        ^constant
+    ]
+
+    terms [
+        <category: 'Accessing'>
+        ^terms
+    ]
+
+    isDetermined [
+        <category: 'Testing'>
+        ^terms isEmpty
+    ]
+
+    coefficientOf: aBasis [
+        <category: 'Accessing'>
+        ^terms at: aBasis ifAbsent: [0]
+    ]
+
+    addConstant: aNumber [
+        <category: 'Mutating'>
+        constant := constant + aNumber
+    ]
+
+    addTerm: aCoefficient at: aBasis [
+        <category: 'Mutating'>
+        | updated |
+        updated := (self coefficientOf: aBasis) + aCoefficient.
+        updated = 0
+            ifTrue: [terms removeKey: aBasis ifAbsent: [nil]]
+            ifFalse: [terms at: aBasis put: updated]
+    ]
+
+    withCoefficient: aNumber [
+        <category: 'Arithmetic'>
+        | result |
+        result := self class constant: constant * aNumber.
+        terms keysAndValuesDo: [:basis :coeff |
+            result addTerm: coeff * aNumber at: basis].
+        ^result
+    ]
+
+    plus: another [
+        <category: 'Arithmetic'>
+        | result |
+        result := self withCoefficient: 1.
+        result addConstant: another constant.
+        another terms keysAndValuesDo: [:basis :coeff |
+            result addTerm: coeff at: basis].
+        ^result
+    ]
+
+    substituted: aBasis with: replacement [
+        <category: 'Arithmetic'>
+        | factor result |
+        factor := self coefficientOf: aBasis.
+        factor = 0 ifTrue: [^self].
+        result := replacement withCoefficient: factor.
+        terms keysAndValuesDo: [:basis :coeff |
+            basis = aBasis ifFalse: [result addTerm: coeff at: basis]].
+        result addConstant: constant.
+        ^result
+    ]
+
+    solutionFor: aBasis target: aTarget [
+        <category: 'Arithmetic'>
+        | coeff result |
+        coeff := self coefficientOf: aBasis.
+        result := self class constant: (aTarget - constant) / coeff.
+        terms keysAndValuesDo: [:basis :c |
+            basis = aBasis ifFalse: [result addTerm: (0 - c) / coeff at: basis]].
+        ^result
+    ]
+]
+
+Object subclass: Day07 [
+    | equations |
+
+    <category: 'AdventOfCode2026'>
+    <comment: 'Resolve location instructions as a system of linear equations in 2D.'>
 
     Day07 class >> fromString: inputString [
         <category: 'Instance Creation'>
-        ^self new setRulesFromString: inputString
+        ^self new setEquationsFromString: inputString
     ]
 
-    setRulesFromString: inputString [
+    setEquationsFromString: inputString [
         <category: 'Initializing'>
-        rules := Dictionary new.
-        resolved := Dictionary new.
-        inputString lines do: [:line | self addRuleFromLine: line]
+        equations := OrderedCollection new.
+        inputString lines do: [:line | self addEquationFromLine: line]
     ]
 
-    addRuleFromLine: line [
+    addEquationFromLine: line [
         <category: 'Parsing'>
-        | tokens name rule |
+        | tokens name coefficients |
         tokens := line tokenize: ' '.
         tokens size < 4 ifTrue: [^self].
         name := tokens at: 1.
-        rule := self parseRuleFrom: tokens.
-        rule ifNotNil: [rules at: name put: rule]
+        coefficients := Dictionary new.
+        (tokens at: 3) = 'at' ifTrue: [
+            | point |
+            point := self parsePoint: (tokens at: 4).
+            self addCoefficient: 1 for: name in: coefficients.
+            equations add: (Array with: coefficients with: (point x) with: (point y))].
+        (tokens at: 4) = 'from' ifTrue: [
+            | delta |
+            delta := self parsePoint: (tokens at: 3).
+            self addCoefficient: 1 for: name in: coefficients.
+            self addCoefficient: -1 for: (tokens at: 5) in: coefficients.
+            equations add: (Array with: coefficients with: (delta x) with: (delta y))].
+        (tokens at: 3) = 'between' ifTrue: [
+            self addCoefficient: 2 for: name in: coefficients.
+            self addCoefficient: -1 for: (tokens at: 4) in: coefficients.
+            self addCoefficient: -1 for: (tokens at: 6) in: coefficients.
+            equations add: (Array with: coefficients with: 0 with: 0)]
     ]
 
-    parseRuleFrom: tokens [
+    addCoefficient: aNumber for: aName in: coefficients [
         <category: 'Parsing'>
-        (tokens at: 3) = 'at'
-            ifTrue: [^Array with: #at with: (self parsePoint: (tokens at: 4))].
-        (tokens at: 4) = 'from'
-            ifTrue: [^Array
-                with: #offset
-                with: (self parsePoint: (tokens at: 3))
-                with: (tokens at: 5)].
-        (tokens at: 3) = 'between'
-            ifTrue: [^Array
-                with: #between
-                with: (tokens at: 4)
-                with: (tokens at: 6)].
-        ^nil
+        coefficients
+            at: aName
+            put: (aNumber + (coefficients at: aName ifAbsent: [0]))
     ]
 
     parsePoint: aString [
@@ -59,37 +164,72 @@ Object subclass: Day07 [
             ifFalse: [aString]) asInteger
     ]
 
-    coordinatesOf: name [
+    expressionFor: aName in: expressions [
         <category: 'Solving'>
-        ^resolved at: name ifAbsentPut: [
-            | rule |
-            rule := rules at: name ifAbsent: [nil].
-            rule isNil ifTrue: [nil] ifFalse: [self evaluateRule: rule]]
+        ^expressions at: aName ifAbsent: [Day07Expression variable: aName]
     ]
 
-    evaluateRule: rule [
+    choosePivotIn: expression [
         <category: 'Solving'>
-        | kind |
-        kind := rule at: 1.
-        kind = #at
-            ifTrue: [^rule at: 2].
-        kind = #offset ifTrue: [
-            | base delta |
-            base := self coordinatesOf: (rule at: 3).
-            base isNil ifTrue: [^nil].
-            delta := rule at: 2.
-            ^(base x + delta x) @ (base y + delta y)].
-        kind = #between ifTrue: [
-            | left right |
-            left := self coordinatesOf: (rule at: 2).
-            right := self coordinatesOf: (rule at: 3).
-            (left isNil or: [right isNil]) ifTrue: [^nil].
-            ^((left x + right x) // 2) @ ((left y + right y) // 2)].
-        ^nil
+        | keys |
+        keys := expression terms keys.
+        keys isEmpty ifTrue: [^nil].
+        ^keys detect: [:basis | (expression coefficientOf: basis) abs = 1]
+            ifNone: [keys anyOne]
+    ]
+
+    substitute: expression target: target in: expressions [
+        <category: 'Solving'>
+        | pivot replacement |
+        pivot := self choosePivotIn: expression.
+        pivot isNil ifTrue: [
+            expression constant = target
+                ifFalse: [self error: 'Inconsistent location instructions'].
+            ^self].
+        replacement := expression solutionFor: pivot target: target.
+        expressions keys do: [:name |
+            expressions
+                at: name
+                put: ((expressions at: name) substituted: pivot with: replacement)].
+        expressions at: pivot put: replacement
+    ]
+
+    solveCoordinate: coordinateIndex [
+        <category: 'Solving'>
+        | expressions |
+        expressions := Dictionary new.
+        equations do: [:equation |
+            | total coefficients |
+            total := Day07Expression constant: 0.
+            coefficients := equation at: 1.
+            coefficients keysAndValuesDo: [:name :coeff |
+                total := total plus: ((self expressionFor: name in: expressions)
+                    withCoefficient: coeff)].
+            self substitute: total
+                target: (equation at: coordinateIndex + 1)
+                in: expressions].
+        ^expressions
+    ]
+
+    coordinatesOf: aName [
+        <category: 'Solving'>
+        | xExpressions yExpressions xExpr yExpr |
+        xExpressions := self solveCoordinate: 1.
+        yExpressions := self solveCoordinate: 2.
+        xExpr := self expressionFor: aName in: xExpressions.
+        yExpr := self expressionFor: aName in: yExpressions.
+        (xExpr isDetermined and: [yExpr isDetermined])
+            ifFalse: [^nil].
+        ^Point x: xExpr constant y: yExpr constant
     ]
 
     shovelCoordinates [
         <category: 'Solving'>
         ^self coordinatesOf: 'SHOVEL'
+    ]
+
+    xCoordinates [
+        <category: 'Solving'>
+        ^self coordinatesOf: 'X'
     ]
 ]

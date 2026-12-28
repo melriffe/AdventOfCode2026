@@ -48,4 +48,11 @@ D is between E and B'
             assert: (Day07 fromString: self exerciseData) shovelCoordinates = (14770 @ 18422)
             description: 'Exercise SHOVEL should be at 14770,18422'
     ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        self
+            assert: (Day07 fromString: self exerciseData) xCoordinates = (10783 @ 16349)
+            description: 'Exercise X should be at 10783,16349'
+    ]
 ]
