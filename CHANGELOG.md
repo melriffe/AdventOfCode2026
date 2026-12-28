@@ -3,6 +3,7 @@
 ### 🚀 Features
 
 - *(day-04)* Solve part one
+- *(day-04)* Solve part two
 
 ### 🧪 Testing
 
