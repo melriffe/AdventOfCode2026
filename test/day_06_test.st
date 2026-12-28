@@ -48,10 +48,30 @@ TestCase subclass: Day06Test [
             description: 'Example center light should be 6'
     ]
 
+    testExamplePartTwo [
+        <category: 'Testing'>
+        | airfield anchors |
+        airfield := Day06 fromString: self exampleData.
+        anchors := Dictionary
+            with: 1 -> (11 @ 20)
+            with: 2 -> (10 @ 22)
+            with: 3 -> (12 @ 20).
+        self
+            assert: (airfield coordinatesOfLight: 7 usingAnchors: anchors) = (12 @ 22)
+            description: 'Example light 7 should be at 12,22'
+    ]
+
     testExercisePartOne [
         <category: 'Testing'>
         self
             assert: (Day06 fromString: self exerciseData) centerLight = 1625
             description: 'Exercise part 1 should be 1625'
+    ]
+
+    testExercisePartTwo [
+        <category: 'Testing'>
+        self
+            assert: (Day06 fromString: self exerciseData) coordinatesOf2026 = (27 @ 54)
+            description: 'Exercise light 2026 should be at 27,54'
     ]
 ]
