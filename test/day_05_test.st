@@ -31,6 +31,13 @@ TestCase subclass: Day05Test [
             description: 'Example sum should be 4268'
     ]
 
+    testExercisePartOne [
+        <category: 'Testing'>
+        self
+            assert: (Day05 fromString: self exerciseData) sumOfReachableValues = 23055
+            description: 'Exercise part 1 should be 23055'
+    ]
+
     testAppendButton [
         <category: 'Testing'>
         self
