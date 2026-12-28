@@ -3,6 +3,10 @@
 ### 🚀 Features
 
 - *(day-09)* Solve part one by deducing damaged traces
+
+### 🧪 Testing
+
+- *(day-09)* Add exercise test for part one
 ## [Day_08] - 2026-12-28
 
 ### 🚀 Features
