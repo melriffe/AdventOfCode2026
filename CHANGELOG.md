@@ -2,6 +2,19 @@
 
 ### 🚀 Features
 
+- *(day-10)* Solve icy expanse robot routing
+
+### 🚜 Refactor
+
+- *(day-10)* Use min-heap for broadcast search
+
+### 📚 Documentation
+
+- *(day-10)* Mark day ten complete
+## [Day_09] - 2026-12-28
+
+### 🚀 Features
+
 - *(day-09)* Solve part one by deducing damaged traces
 - *(day-09)* Solve part two with constraint propagation and loop search
 
