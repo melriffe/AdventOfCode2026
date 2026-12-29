@@ -1,5 +1,10 @@
 ## [unreleased]
 
+### 📚 Documentation
+
+- *(day-12)* Mark day twelve complete
+## [Day_12] - 2026-12-29
+
 ### 🚀 Features
 
 - *(day-12)* Solve unfathomable workshop path
