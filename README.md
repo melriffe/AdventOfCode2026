@@ -39,7 +39,7 @@ test can refer to any class defined in `lib/`.
 * [Day 9: Peaceful Parlor](https://adventofcode.com/2026/day/9) ⭐️⭐️
 * [Day 10: Icy Expanse](https://adventofcode.com/2026/day/10) ⭐️⭐️
 * [Day 11: Sprawling Warehouse](https://adventofcode.com/2026/day/11) ⭐️⭐️
-* [Day 12: Unfathomable Workshop](https://adventofcode.com/2026/day/12) ⭐️
+* [Day 12: Unfathomable Workshop](https://adventofcode.com/2026/day/12) ⭐️⭐️
 * Day 11:
 * Day 12:
 * Day 13:
