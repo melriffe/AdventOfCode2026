@@ -2,6 +2,11 @@
 
 ### 🚀 Features
 
+- *(day-12)* Solve unfathomable workshop path
+## [Day_11] - 2026-12-29
+
+### 🚀 Features
+
 - *(day-11)* Solve sprawling warehouse program
 ## [Day_10] - 2026-12-29
 
