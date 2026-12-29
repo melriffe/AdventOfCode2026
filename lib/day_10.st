@@ -1,5 +1,98 @@
 "Day 10: Icy Expanse"
 
+Object subclass: Day10MinHeap [
+    | items |
+
+    <category: 'AdventOfCode2026'>
+    <comment: 'A simple binary min-heap for A* search frontier entries.'>
+
+    Day10MinHeap class >> new [
+        <category: 'Instance Creation'>
+        ^super new initialize
+    ]
+
+    initialize [
+        <category: 'Initializing'>
+        items := OrderedCollection new
+    ]
+
+    isEmpty [
+        <category: 'Testing'>
+        ^items isEmpty
+    ]
+
+    size [
+        <category: 'Accessing'>
+        ^items size
+    ]
+
+    insertState: state cost: cost priority: priority [
+        <category: 'Adding'>
+        items add: (Array with: state with: cost with: priority).
+        self siftUp: items size
+    ]
+
+    removeMin [
+        <category: 'Removing'>
+        | min last |
+        min := items at: 1.
+        last := items removeLast.
+        items isEmpty ifFalse: [
+            items at: 1 put: last.
+            self siftDown: 1].
+        ^min
+    ]
+
+    siftUp: index [
+        <category: 'Private'>
+        | child |
+        child := index.
+        [child > 1] whileTrue: [
+            | parent childEntry parentEntry |
+            parent := child // 2.
+            childEntry := items at: child.
+            parentEntry := items at: parent.
+            (childEntry at: 3) < (parentEntry at: 3)
+                ifTrue: [
+                    items at: child put: parentEntry.
+                    items at: parent put: childEntry.
+                    child := parent]
+                ifFalse: [^self]]
+    ]
+
+    siftDown: index [
+        <category: 'Private'>
+        | parent heapSize |
+        parent := index.
+        heapSize := items size.
+        [true] whileTrue: [
+            | left right smallest leftPriority smallestPriority |
+            left := parent * 2.
+            right := left + 1.
+            smallest := parent.
+            left <= heapSize ifTrue: [
+                leftPriority := (items at: left) at: 3.
+                smallestPriority := (items at: smallest) at: 3.
+                leftPriority < smallestPriority ifTrue: [smallest := left]].
+            right <= heapSize ifTrue: [
+                | rightPriority smallestPriority2 |
+                rightPriority := (items at: right) at: 3.
+                smallestPriority2 := (items at: smallest) at: 3.
+                rightPriority < smallestPriority2 ifTrue: [smallest := right]].
+            smallest = parent ifTrue: [^self].
+            self swap: parent with: smallest.
+            parent := smallest]
+    ]
+
+    swap: firstIndex with: secondIndex [
+        <category: 'Private'>
+        | temp |
+        temp := items at: firstIndex.
+        items at: firstIndex put: (items at: secondIndex).
+        items at: secondIndex put: temp
+    ]
+]
+
 Object subclass: Day10Region [
     | rows columns cells robots shelters |
 
@@ -212,27 +305,22 @@ Object subclass: Day10Region [
 
     minimumBroadcastInstructions [
         <category: 'Solving'>
-        | transitions nearestDistances start heap heapCosts bestCosts |
+        | transitions nearestDistances start heap bestCosts |
         start := robots asSortedCollection asArray.
         (self isGoalState: start) ifTrue: [^0].
         transitions := self buildTransitions.
         nearestDistances := self nearestShelterDistances.
-        heap := OrderedCollection with: start.
-        heapCosts := OrderedCollection with: 0.
+        heap := Day10MinHeap new.
         bestCosts := Dictionary new.
         bestCosts at: start put: 0.
+        heap insertState: start
+            cost: 0
+            priority: (self heuristicFor: start distances: nearestDistances).
         [heap isEmpty] whileFalse: [
-            | bestIndex state cost |
-            bestIndex := 1.
-            2 to: heap size do: [:index |
-                | score bestScore |
-                score := (heapCosts at: index) + (self heuristicFor: (heap at: index) distances: nearestDistances).
-                bestScore := (heapCosts at: bestIndex) + (self heuristicFor: (heap at: bestIndex) distances: nearestDistances).
-                score < bestScore ifTrue: [bestIndex := index]].
-            state := heap at: bestIndex.
-            cost := heapCosts at: bestIndex.
-            heap removeAtIndex: bestIndex.
-            heapCosts removeAtIndex: bestIndex.
+            | entry state cost |
+            entry := heap removeMin.
+            state := entry at: 1.
+            cost := entry at: 2.
             cost = (bestCosts at: state ifAbsent: [-1]) ifTrue: [
                 transitions do: [:transition |
                     | next nextCost |
@@ -241,8 +329,9 @@ Object subclass: Day10Region [
                     (self isGoalState: next) ifTrue: [^nextCost].
                     nextCost < (bestCosts at: next ifAbsent: [self unreachableCost * 2]) ifTrue: [
                         bestCosts at: next put: nextCost.
-                        heap add: next.
-                        heapCosts add: nextCost]]]].
+                        heap insertState: next
+                            cost: nextCost
+                            priority: nextCost + (self heuristicFor: next distances: nearestDistances)]]]].
         self error: 'No broadcast solution'
     ]
 
