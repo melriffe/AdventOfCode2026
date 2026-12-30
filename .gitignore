@@ -4,3 +4,10 @@ data/*
 
 # GNU Smalltalk image/snapshot artifacts
 *.im
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
