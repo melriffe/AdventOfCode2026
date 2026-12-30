@@ -1,3 +1,8 @@
+## [ruby-impl] - 2026-12-30
+
+### 🚀 Features
+
+- *(ruby)* Add parallel Ruby implementation for all twelve days
 ## [python-impl] - 2026-12-30
 
 ### 🚀 Features
