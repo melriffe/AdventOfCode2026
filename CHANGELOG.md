@@ -1,13 +1,21 @@
-## [unreleased]
+## [python-impl] - 2026-12-30
+
+### 🚀 Features
+
+- *(python)* Add parallel Python implementation for all twelve days
 
 ### 📚 Documentation
 
-- *(day-12)* Mark day twelve complete
+- Add annotated smalltalk solutions tutorial
 ## [Day_12] - 2026-12-29
 
 ### 🚀 Features
 
 - *(day-12)* Solve unfathomable workshop path
+
+### 📚 Documentation
+
+- *(day-12)* Mark day twelve complete
 ## [Day_11] - 2026-12-29
 
 ### 🚀 Features
